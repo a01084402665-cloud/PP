@@ -1328,6 +1328,12 @@ body.luxury-light .theme-toggle-btn {
   align-items: stretch;
 }
 
+.profile-showcase-grid.profile-single-grid {
+  grid-template-columns: 1fr;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
 @media (max-width: 960px) {
   .profile-showcase-grid {
     grid-template-columns: 1fr;
@@ -1679,11 +1685,12 @@ body.luxury-light .theme-toggle-btn {
   display: flex;
   flex-direction: column;
   backdrop-filter: blur(16px);
-  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
 .skill-category-card:hover {
   transform: translateY(-6px);
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
   border-color: var(--gold-primary);
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px var(--gold-glow);
 }
@@ -1760,7 +1767,7 @@ body.luxury-light .theme-toggle-btn {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 22px;
+  margin-bottom: 0;
   flex-grow: 1;
 }
 
@@ -1827,6 +1834,10 @@ body.luxury-light .theme-toggle-btn {
   margin: 0 auto;
 }
 
+.contact-single-wrapper {
+  max-width: 580px;
+}
+
 .contact-card {
   background: var(--bg-card);
   border: 1px solid var(--border-gold-subtle);
@@ -1836,6 +1847,10 @@ body.luxury-light .theme-toggle-btn {
   display: grid;
   grid-template-columns: 1fr 1fr;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+.contact-card.contact-card-single {
+  grid-template-columns: 1fr;
 }
 
 @media (max-width: 860px) {
@@ -1850,6 +1865,29 @@ body.luxury-light .theme-toggle-btn {
   border-right: 1px solid var(--border-gold-subtle);
   display: flex;
   flex-direction: column;
+}
+
+.contact-card-single .contact-info-col {
+  border-right: none;
+  border-bottom: none;
+  padding: 36px 40px;
+}
+
+.contact-card-single .contact-methods {
+  margin-bottom: 0;
+}
+
+.contact-card-single .method-value {
+  font-size: 1.08rem;
+}
+
+@media (max-width: 600px) {
+  .contact-card-single .contact-info-col {
+    padding: 28px 24px;
+  }
+  .contact-card-single .contact-method-item {
+    flex-wrap: wrap;
+  }
 }
 
 @media (max-width: 860px) {
@@ -2530,6 +2568,10 @@ body.luxury-light .skill-tag-pill {
   background: rgba(0, 0, 0, 0.03);
   color: #383944;
   border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.luxury-light .contact-card {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
 }
 
 body.luxury-light .contact-info-col {

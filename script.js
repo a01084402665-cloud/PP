@@ -287,26 +287,15 @@ document.addEventListener('DOMContentLoaded', () => {
       ease: 'power2.out'
     });
 
-    // Profile Persona & Bio Reveal
-    gsap.from('.persona-interactive-card', {
-      scrollTrigger: {
-        trigger: '.profile-showcase-grid',
-        start: 'top 80%',
-      },
-      x: -40,
-      opacity: 0,
-      duration: 1,
-      ease: 'power3.out'
-    });
-
+    // Profile Bio Reveal
     gsap.from('.profile-bio-card', {
       scrollTrigger: {
         trigger: '.profile-showcase-grid',
-        start: 'top 80%',
+        start: 'top 82%',
       },
-      x: 40,
+      y: 35,
       opacity: 0,
-      duration: 1,
+      duration: 0.9,
       ease: 'power3.out'
     });
 
@@ -316,10 +305,11 @@ document.addEventListener('DOMContentLoaded', () => {
         trigger: '.skills-bento-grid',
         start: 'top 82%',
       },
-      y: 45,
+      y: 35,
       opacity: 0,
-      duration: 0.8,
-      stagger: 0.1,
+      duration: 0.75,
+      stagger: 0.08,
+      clearProps: 'transform',
       ease: 'power2.out'
     });
 
@@ -552,29 +542,4 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
-
-  // --------------------------------------------------------------------------
-  // 11. Interactive Contact Form Submission
-  // --------------------------------------------------------------------------
-  window.handleFormSubmit = function (e) {
-    e.preventDefault();
-    const name = document.getElementById('senderName')?.value || '';
-    const contact = document.getElementById('senderContact')?.value || '';
-    const type = document.getElementById('projectType')?.value || '';
-    const message = document.getElementById('projectMessage')?.value || '';
-
-    const subject = encodeURIComponent(`[PP 포트폴리오 프로젝트 문의] ${name}님 - ${type}`);
-    const body = encodeURIComponent(
-      `안녕하세요, PP STUDIO 프로젝트 협업 문의드립니다.\n\n` +
-      `성함/기업명: ${name}\n` +
-      `연락처: ${contact}\n` +
-      `문의 분야: ${type}\n\n` +
-      `프로젝트 상세 내용:\n${message}\n\n감사합니다.`
-    );
-
-    showToast('이메일 작성 창을 여는 중입니다...');
-    setTimeout(() => {
-      window.location.href = `mailto:a01084402665@gmail.com?subject=${subject}&body=${body}`;
-    }, 600);
-  };
 });
